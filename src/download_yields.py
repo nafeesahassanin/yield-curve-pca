@@ -13,6 +13,8 @@ url = ("https://fred.stlouisfed.org/graph/fredgraph.csv?id="
        + ",".join(SERIES) + f"&cosd={START}")
 raw = pd.read_csv(url, index_col=0, parse_dates=True, na_values=".")
 raw.index.name = "Date"
+raw = raw.loc[START:]
+print(len(raw), raw.index[0])
 
 yields = raw.rename(columns=SERIES).dropna(how="all")
 
